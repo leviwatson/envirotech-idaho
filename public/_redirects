@@ -1,0 +1,5 @@
+# 301s from the old Wix site (CLAUDE.md §16). Format: /old /new 301
+# Known Wix URLs: /, /certifications, /services. "/" is unchanged.
+# The full Wix URL list was never exported — add any others here.
+/certifications   /certifications/   301
+/services         /                  301

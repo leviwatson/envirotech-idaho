@@ -47,7 +47,14 @@ export const LEAD_ENDPOINT = "/api/lead";
  * This is the single switch. Flip it, rebuild, deploy. Tracked in
  * PLACEHOLDERS.md as a cutover step.
  */
-export const STAGING_NOINDEX = true;
+export const STAGING_NOINDEX = false;
+
+/**
+ * Homepage testimonial band. Off until real Google reviews exist (§2.2).
+ * The component and src/data/testimonials.ts stay in place; set this to true
+ * once TESTIMONIALS holds genuine, attributable reviews.
+ */
+export const SHOW_TESTIMONIALS = false;
 
 /**
  * Lead form service options. Values are the §9 service slugs so a submission
