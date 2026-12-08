@@ -142,8 +142,20 @@ export const credential = (label: string): Credential => {
   return c;
 };
 
+/**
+ * Footer rows held back until verified. The EPA RRP firm number is still a
+ * mask, and a sitewide "pending" row on every page reads as a claim we cannot
+ * yet back. It returns to the footer on its own once `verified: true` is set
+ * with a real number. /certifications/ still explains it as pending.
+ */
+const FOOTER_HIDE_UNTIL_VERIFIED = new Set(["EPA RRP Firm Certification"]);
+
 /** What the footer shows: anything with a real or visibly-pending value. */
-export const visibleCredentials = CREDENTIALS.filter((c) => !isPlaceholder(c.value));
+export const visibleCredentials = CREDENTIALS.filter(
+  (c) =>
+    !isPlaceholder(c.value) &&
+    !(FOOTER_HIDE_UNTIL_VERIFIED.has(c.label) && !c.verified),
+);
 
 /** What /certifications/ lists as held, and the pool structured data draws on. */
 export const heldCredentials = CREDENTIALS.filter(
